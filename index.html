@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cs Solutions – Software &amp; Informatics Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{
+  --bg:#F2F5F7; --surface:#FFFFFF; --ink:#10222B; --muted:#51656F; --line:#D5DEE3;
+  --banner:#0F3B4C; --banner-ink:#F2F5F7; --accent:#1F6FEB; --accent-ink:#FFFFFF; --mint:#7FE3C4;
+  --code-bg:#0F3B4C; --code-ink:#E4F1F4;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C171D; --surface:#14232B; --ink:#E6EFF2; --muted:#9BB1BA; --line:#25394368;
+    --banner:#0A2B38; --accent:#5A9BFF; --accent-ink:#0C171D; --code-bg:#0A1A21;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C171D; --surface:#14232B; --ink:#E6EFF2; --muted:#9BB1BA; --line:#253943;
+  --banner:#0A2B38; --accent:#5A9BFF; --accent-ink:#0C171D; --code-bg:#0A1A21; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.35rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:1.5rem;align-items:center}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);font:500 1rem "IBM Plex Sans",sans-serif;padding:.8rem 1.4rem;border-radius:8px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+@media(max-width:700px){.nav nav a:not(.btn){display:none}}
+
+/* Banner */
+.banner{background:var(--banner);color:var(--banner-ink);padding:clamp(3rem,9vw,7rem) 0 clamp(3rem,8vw,6rem)}
+.banner h1{font-weight:800;font-size:clamp(4.5rem,19vw,13.5rem);letter-spacing:-.04em;line-height:.9}
+.banner h1 .dot{color:var(--mint)}
+.banner p{max-width:46ch;font-size:clamp(1.1rem,2.2vw,1.4rem);margin:1.75rem 0 2.25rem;color:#C9DEE5}
+.banner .row{display:flex;flex-wrap:wrap;gap:1rem}
+.banner .btn{background:var(--mint);color:#0A2B38}
+.banner .btn.ghost{background:transparent;color:var(--banner-ink)}
+
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+.lead h2{font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.02em;max-width:18ch}
+.lead p{color:var(--muted);max-width:56ch;margin:1rem 0 0}
+
+/* Language cards */
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2.5rem}
+.lang{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.75rem;display:flex;flex-direction:column;gap:.75rem;transition:border-color .15s,transform .15s}
+.lang:hover{border-color:var(--accent);transform:translateY(-3px)}
+.lang:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lang .tag{font:400 .9rem "IBM Plex Mono",monospace;color:var(--accent)}
+.lang h3{font-size:1.7rem}
+.lang p{margin:0;color:var(--muted);font-size:1rem}
+.lang .go{margin-top:auto;font-weight:500;color:var(--accent)}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.5rem 2rem;margin-top:2.5rem}
+.services h3{font-size:1.25rem;margin-bottom:.4rem;padding-top:1rem;border-top:3px solid var(--accent)}
+.services p{margin:0;color:var(--muted);font-size:1rem}
+
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.stats{display:flex;flex-wrap:wrap;gap:2rem 4rem}
+.stats div{min-width:140px}
+.stats b{display:block;font:800 clamp(2.4rem,5vw,3.5rem) "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.stats span{color:var(--muted)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem}
+form.q{display:grid;gap:.9rem}
+label{font-weight:500;font-size:.95rem;display:grid;gap:.35rem}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem;width:100%}
+textarea{min-height:110px;resize:vertical}
+.note{min-height:1.5rem;color:var(--accent);font-weight:500;margin:0}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+/* Modals */
+dialog{border:0;padding:0;border-radius:16px;background:var(--surface);color:var(--ink);width:min(720px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);box-shadow:0 30px 80px rgba(5,20,28,.45)}
+dialog::backdrop{background:rgba(5,20,28,.62)}
+dialog[open]{animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.5rem 1.75rem 0}
+.mhead h2{font-size:1.9rem}
+.x{all:unset;cursor:pointer;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-size:1.5rem;color:var(--muted);flex:none}
+.x:hover{background:var(--bg);color:var(--ink)}
+.x:focus-visible{outline:3px solid var(--accent)}
+.mbody{padding:.75rem 1.75rem 1.75rem;display:grid;gap:1.1rem}
+.mbody p{margin:0;color:var(--muted)}
+pre{margin:0;background:var(--code-bg);color:var(--code-ink);padding:1.1rem 1.25rem;border-radius:10px;overflow-x:auto;font:400 .88rem/1.6 "IBM Plex Mono",monospace}
+.faq{display:grid;gap:.5rem}
+details{border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem}
+summary{cursor:pointer;font-weight:500}
+details p{margin:.5rem 0 0;font-size:.97rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Cs<span>.</span>Solutions</a>
+    <nav aria-label="Main">
+      <a href="#languages">Languages</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="#contact">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="banner">
+    <div class="wrap">
+      <h1>Greetings<span class="dot">!</span></h1>
+      <p>We’re Cs Solutions, a software and informatics firm in Indore. We build, fix and scale systems in Python, C++ and Java.</p>
+      <div class="row">
+        <a class="btn" href="#languages">Ask an engineer</a>
+        <a class="btn ghost" href="#services">See what we do</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="languages">
+    <div class="wrap">
+      <div class="lead">
+        <h2>Pick a language, get a straight answer</h2>
+        <p>Open a language desk to browse common questions from our engineers or send us your own. We reply within one working day.</p>
+      </div>
+      <div class="langs">
+        <button class="lang" data-open="py"><span class="tag">.py</span><h3>Python desk</h3><p>Automation, data pipelines, APIs and machine learning.</p><span class="go">Open Python queries</span></button>
+        <button class="lang" data-open="cpp"><span class="tag">.cpp</span><h3>C++ desk</h3><p>Performance-critical code, embedded and systems work.</p><span class="go">Open C++ queries</span></button>
+        <button class="lang" data-open="java"><span class="tag">.java</span><h3>Java desk</h3><p>Enterprise back ends, Spring services and Android.</p><span class="go">Open Java queries</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="band">
+    <div class="wrap">
+      <div class="lead"><h2>What we build for clients</h2></div>
+      <div class="services">
+        <div><h3>Custom software</h3><p>Web platforms, internal tools and APIs designed around how your team actually works.</p></div>
+        <div><h3>Data and automation</h3><p>Reliable pipelines, dashboards and scripts that replace hours of manual work.</p></div>
+        <div><h3>Legacy modernisation</h3><p>We move aging C++ and Java systems to maintainable, tested, cloud-ready code.</p></div>
+        <div><h3>Code review and training</h3><p>Audits, performance tuning and workshops for developer teams.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stats">
+      <div><b>140+</b><span>projects delivered</span></div>
+      <div><b>38</b><span>engineers</span></div>
+      <div><b>12 yrs</b><span>in business</span></div>
+      <div><b>99.9%</b><span>uptime on managed systems</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="band">
+    <div class="wrap contact">
+      <div class="lead">
+        <h2>Tell us what you’re building</h2>
+        <p>Cs Solutions<br>4th Floor, Vijay Nagar Tech Park<br>Indore, Madhya Pradesh 452010<br><br>hello@cssolutions.example<br>+91 731 555 0142<br>Mon–Sat, 9:30 am–6:30 pm IST</p>
+      </div>
+      <form class="q" id="main-form">
+        <label>Name<input required autocomplete="name"></label>
+        <label>Email<input type="email" required autocomplete="email"></label>
+        <label>Project details<textarea required></textarea></label>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Cs Solutions Pvt. Ltd. All rights reserved.</span><span>Software and informatics engineering</span></div>
+</footer>
+
+<div id="modals"></div>
+
+<script>
+const DATA = {
+  py: {
+    title: "Python queries",
+    intro: "Our Python team handles scripting, data work, web back ends and ML. Here’s what clients ask most.",
+    code: `import csv\nfrom collections import Counter\n\nwith open("orders.csv") as f:\n    rows = csv.DictReader(f)\n    totals = Counter(r["city"] for r in rows)\n\nprint(totals.most_common(3))`,
+    faq: [
+      ["How do I speed up a slow Python script?", "Profile first with cProfile. Most slowdowns come from one loop or repeated I/O. Fix that, then consider NumPy, multiprocessing or moving a hot path to C++."],
+      ["Which framework should I use for an API?", "FastAPI for new, typed APIs with automatic docs. Django when you also need an admin panel, auth and an ORM out of the box."],
+      ["Can you automate our Excel and PDF reports?", "Yes. We use pandas, openpyxl and ReportLab to generate scheduled reports and email them to your team."]
+    ]
+  },
+  cpp: {
+    title: "C++ queries",
+    intro: "From embedded firmware to trading systems, our C++ engineers focus on speed, memory safety and clean builds.",
+    code: `#include <iostream>\n#include <memory>\n#include <vector>\n\nint main() {\n    auto data = std::make_unique<std::vector<int>>(1000, 7);\n    std::cout << data->size() << '\\n';\n}   // freed automatically`,
+    faq: [
+      ["How do I avoid memory leaks?", "Prefer smart pointers (unique_ptr, shared_ptr) and RAII. Run AddressSanitizer and Valgrind in CI to catch what slips through."],
+      ["Which C++ standard should we target?", "C++20 for new projects where your compilers support it. C++17 is a safe floor for most existing codebases."],
+      ["Can you port our legacy code to modern C++?", "Yes. We migrate in small, tested steps, adding unit tests first so behaviour stays identical."]
+    ]
+  },
+  java: {
+    title: "Java queries",
+    intro: "Our Java group builds dependable enterprise services and Android apps with Spring Boot and modern JVM tooling.",
+    code: `import java.util.*;\n\npublic class Main {\n    record Order(String city, int amount) {}\n\n    public static void main(String[] args) {\n        var orders = List.of(new Order("Indore", 450), new Order("Pune", 300));\n        int sum = orders.stream().mapToInt(Order::amount).sum();\n        System.out.println(sum);\n    }\n}`,
+    faq: [
+      ["Which Java version should we run?", "Java 21 LTS gives you records, virtual threads and long-term support. We help you upgrade from 8 or 11 without breaking builds."],
+      ["Why is our Spring app using so much memory?", "Usually oversized heap settings, unclosed resources or large caches. We analyse heap dumps and tune the JVM flags."],
+      ["Do you build microservices?", "Yes. Spring Boot services with Docker, CI pipelines and monitoring, sized to your team rather than over-engineered."]
+    ]
+  }
+};
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const host = document.getElementById("modals");
+for (const [id, d] of Object.entries(DATA)) {
+  const dlg = document.createElement("dialog");
+  dlg.id = "m-" + id;
+  dlg.setAttribute("aria-labelledby", "t-" + id);
+  dlg.innerHTML = `
+    <div class="mhead"><h2 id="t-${id}">${d.title}</h2><button class="x" aria-label="Close" data-close>&times;</button></div>
+    <div class="mbody">
+      <p>${d.intro}</p>
+      <pre><code>${esc(d.code)}</code></pre>
+      <div class="faq">${d.faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
+      <form class="q">
+        <label>Your question<textarea required placeholder="Describe the problem or goal"></textarea></label>
+        <label>Email<input type="email" required autocomplete="email"></label>
+        <button class="btn" type="submit">Send to the ${d.title.split(" ")[0]} team</button>
+        <p class="note" role="status"></p>
+      </form>
+    </div>`;
+  host.appendChild(dlg);
+}
+document.querySelectorAll("[data-open]").forEach(b =>
+  b.addEventListener("click", () => document.getElementById("m-" + b.dataset.open).showModal()));
+host.addEventListener("click", e => {
+  const dlg = e.target.closest("dialog");
+  if (e.target.closest("[data-close]") || e.target === dlg) dlg.close();
+});
+function handle(form, msg) {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    form.querySelector(".note").textContent = msg;
+    form.reset();
+  });
+}
+handle(document.getElementById("main-form"), "Thanks, we’ll reply within one working day.");
+host.querySelectorAll("form.q").forEach(f => handle(f, "Question sent. Our engineers will reply by email within one working day."));
+</script>
+</body>
+</html>
